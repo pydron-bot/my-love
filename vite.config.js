@@ -8,6 +8,8 @@ export default defineConfig(({ mode }) => {
     base: pages ? '/my-love/' : './',
     resolve: { alias: { '#story': fileURLToPath(new URL(story, import.meta.url)) } },
     publicDir: pages ? false : 'public',
-    build: pages ? { outDir: 'dist-pages' } : { assetsInlineLimit: Infinity, modulePreload: false },
+    build: pages
+      ? { outDir: 'dist-pages', write: false }
+      : { assetsInlineLimit: Infinity, modulePreload: false },
   }
 })

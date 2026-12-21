@@ -6,6 +6,22 @@ Push to `main` to build and publish [the public story](https://deeek.org/my-love
 
 Run `npm run build:pages` and `npm run preview:pages` to preview the public build at `/my-love/`. The workflow only uploads `dist-pages/`. Public wording lives in `src/pages-story.js`. The Pages build skips the local story module, personal media and the public directory. Everything committed to this repository is public.
 
+### Password screen
+
+The Pages build encrypts the chapter in memory with a fresh AES-GCM key, wraps that key with the public RSA-OAEP key, and publishes the encrypted chapter alongside the password screen. The browser uses PBKDF2 and the entered password to unwrap the private key locally. Refreshing the page locks the chapter again.
+
+The short date password is for surprise value. GitHub Pages serves public files, and the repository and past revisions are public. Keep personal material in the separate offline edition.
+
+To test a built copy in Bash, use a hidden prompt. The test accepts the deployed URL as an optional argument after the script name.
+
+```bash
+read -rs -p 'Gift password: ' code
+printf '%s' "$code" | node tests/pages.mjs
+unset code
+```
+
+To change the six digits, supply the new code to `node scripts/new-lock.mjs` via the same hidden prompt and pipe. Rebuild and test with that code. Commit only the updated `gate/lock.json` for the rotation. Never put the password in source files or workflow arguments.
+
 ## Offline edition
 
 Open `preview/For Rosemary.html` in a desktop browser for the offline edition. The file contains all the private material, including any recordings. Keep it and the contents of `dist/` private. The offline edition is separate from GitHub Pages.
