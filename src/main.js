@@ -184,7 +184,7 @@ function readNote(index, note = notes[index]) {
   if (note.dance) {
     const listen = songLink(note.dance)
     listen.className = 'dance-link'
-    listen.textContent = '“' + note.dance.title + '” on Apple Music ↗'
+    listen.textContent = '“' + note.dance.title + '” on YouTube Music ↗'
     $('content').append(listen)
   }
   addAlbum(note.album, () => readNote(index, note))
@@ -223,10 +223,10 @@ function readNote(index, note = notes[index]) {
 
 function songLink(song) {
   const link = document.createElement('a')
-  link.href = 'https://music.apple.com/us/song/' + song.track
+  link.href = 'https://music.youtube.com/watch?v=' + encodeURIComponent(song.track)
   link.target = '_blank'
   link.rel = 'noopener noreferrer'
-  link.ariaLabel = song.title + ' by ' + song.artist + ', open in Apple Music'
+  link.ariaLabel = song.title + ' by ' + song.artist + ', open in YouTube Music'
   link.onclick = () => {
     stopMedia()
     if ($('sound').getAttribute('aria-pressed') === 'true') music.toggle()
@@ -259,7 +259,7 @@ function showProgram(index) {
   }
   const info = document.createElement('div')
   info.className = 'program-info'
-  info.textContent = 'Tap a title to open it in Apple Music.'
+  info.textContent = 'Tap a title to open it in YouTube Music.'
   $('content').append(list, info)
   $('next').innerHTML = wedding.title + ' ' + arrow
   $('next').onclick = () => readNote(index, wedding)
@@ -394,7 +394,7 @@ function appendMedia(note) {
     const tag = filename.endsWith('.mp4') ? 'video' : /\.(mp3|m4a)$/.test(filename) ? 'audio' : 'img'
     const item = document.createElement(tag)
     item.src = url
-    if (tag === 'img') item.alt = note.alt || note.title || note.from
+    if (tag === 'img') item.alt = note.alt || note.title || note.word || ''
     else {
       item.controls = true
       item.playsInline = true
@@ -427,7 +427,7 @@ function showOrnaments(returningTo) {
   $('content').append(intro, ornaments)
   tributes.forEach((tribute, index) => {
     const button = document.createElement('button')
-    const label = tribute.word || tribute.from
+    const label = tribute.word || 'Ornament ' + (index + 1)
     const seen = opened.has(index)
     button.classList.toggle('opened', seen)
     button.ariaLabel = label + (seen ? ', opened' : ', unopened')
@@ -436,7 +436,7 @@ function showOrnaments(returningTo) {
     button.onclick = () => {
       opened.add(index)
       music.note([72, 76, 79, 84][index % 4])
-      showDialog(tribute.from, 'With love from')
+      showDialog(label, 'With love')
       appendMedia(tribute)
       const message = document.createElement('p')
       message.textContent = tribute.message

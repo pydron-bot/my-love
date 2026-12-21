@@ -84,11 +84,18 @@ try {
     assert.ok(await story.locator('.stub').isVisible())
     await click('#next')
     await click('#next')
-    assert.equal(await story.locator('#program a').count(), 8)
+    const links = await story.locator('#program a').evaluateAll((list) =>
+      list.map((a) => ({ url: a.href, label: a.ariaLabel })),
+    )
+    assert.equal(new Set(links.map((link) => link.url)).size, 8)
+    for (const link of links) {
+      assert.match(link.url, /^https:\/\/music\.youtube\.com\/watch\?v=[\w-]{11}$/)
+      assert.match(link.label, /YouTube Music/)
+    }
     const song = await story.locator('#program .special a').getAttribute('href')
-    assert.match(song, /^https:\/\/music\.apple\.com\/us\/song\/\d+$/)
     await click('#next')
     assert.equal(await story.locator('.dance-link').getAttribute('href'), song)
+    assert.match(await story.locator('.dance-link').innerText(), /YouTube Music/)
     await click('#next')
     await click('#spark')
     await click('#next')
@@ -98,7 +105,10 @@ try {
     if (process.env.PREVIEW_DIR)
       await page.screenshot({ path: process.env.PREVIEW_DIR + '/tree-' + width + '.png' })
     for (let i = 0; i < count; i++) {
+      const label = await ornaments.nth(i).textContent()
       await click('#ornaments button:nth-child(' + (i + 1) + ')')
+      assert.equal(await story.locator('#heading').textContent(), label)
+      assert.equal(await story.locator('#when').textContent(), 'With love')
       assert.ok((await story.locator('p.tribute').first().textContent()).trim())
       await click('#next')
     }
@@ -108,6 +118,7 @@ try {
     assert.match(await story.locator('#finale h2').textContent(), /One more dance/)
     await click('#letter')
     assert.equal(await story.locator('.dance-link').getAttribute('href'), song)
+    assert.match(await story.locator('.dance-link').innerText(), /YouTube Music/)
     assert.match(await story.locator('#content').innerText(), /dance with you in our living room/)
     await click('#next')
     assert.ok(await story.locator('#finale.finished').isVisible())

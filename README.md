@@ -52,7 +52,7 @@ Add optional media to `src/keepsakes/`. Use each stem once per type, with lowerc
 | home | Christmas and family |
 | love | Last letter |
 
-Play your recordings using the controls on the letter. The accompaniment quiets during playback. The instrumental is original. No commercial recordings are bundled.
+Play your recordings using the controls on the letter. The accompaniment quiets during playback. The quartet program, wedding dance and final letter link to YouTube Music. Use the video ID from the YouTube Music watch URL for each song’s `track` value. The instrumental is original. No commercial recordings are bundled.
 
 Use the top left arrow to go back and the hearts to revisit earlier notes. The cover has a restart option after the first note. Only the chapter position is saved locally, where the browser allows storage.
 
@@ -60,13 +60,12 @@ Use the top left arrow to go back and the hearts to revisit earlier notes. The c
 
 The tree opens a collection of ornaments after the home letter when `src/keepsakes/ornaments.json` contains contributions. Keep this local file in the ignored keepsakes folder. An empty array `[]` or a missing file leaves the original chapter unchanged. Rebuild to include new messages.
 
-Each ornament needs a name or preferred signature in `from` and the original words in `message`. The optional `word` labels the ornament until it opens. Otherwise it shows the signature. A contributor who prefers anonymity can use a description such as “A friend”. Here is the format with placeholders.
+Each ornament displays its `word` as both its label and heading. Keep the `message` anonymous by leaving out signatures and identifying relationships. Use numbered IDs for attachments and keep any contributor list separate from the gift.
 
 ```json
 [
   {
     "word": "One short description",
-    "from": "Preferred signature",
     "message": "The person's own words",
     "id": "ornament-01"
   }

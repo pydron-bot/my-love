@@ -33,5 +33,9 @@ if (process.argv.includes('--with-media')) {
   }
   console.log('Sealed media files:', files.length)
 }
-await save('sealed/letters.json', { notes, tributes })
+// Keep contributor signatures and private bookkeeping out of the gift.
+const ornaments = tributes.map(({ id, word, message, lang, translation, alt }) => ({
+  id, word, message, lang, translation, alt,
+}))
+await save('sealed/letters.json', { notes, tributes: ornaments })
 console.log('Sealed notes:', notes.length, 'Ornaments:', tributes.length)
