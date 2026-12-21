@@ -1,0 +1,10 @@
+node_modules/
+dist/
+preview/
+public/personal/
+src/personal.*
+*.local
+playwright-report/
+test-results/
+.DS_Store
+src/keepsakes/
