@@ -14,11 +14,19 @@ const originalWish = $('paris').querySelector('p').textContent
 const arrow = '<svg aria-hidden="true"><use href="#arrow"/></svg>'
 const heart = '<svg aria-hidden="true"><use href="#heart"/></svg>'
 const stops = [
-  [0.211, 0.55, 'Touch the piano keys', 'Play the piano'],
-  [0.529, 0.81, 'Open the envelope', 'Read the envelope'],
-  [0.798, 0.704, 'Unwrap the little gift', 'Unwrap the gift'],
-  [0.84, 0.415, 'Touch the pink bow', 'Explore the tree'],
-  [0.56, 0.275, 'Look through the window', 'Look outside'],
+  [0.19, 0.575, 'Touch the piano keys', 'Play the piano'],
+  [0.537, 0.872, 'Open the envelope', 'Read the envelope'],
+  [0.856, 0.716, 'Unwrap the little gift', 'Unwrap the gift'],
+  [0.904, 0.316, 'Touch the pink bow', 'Explore the tree'],
+  [0.535, 0.285, 'Look through the window', 'Look outside'],
+]
+// The narrower illustration shows the whole quartet on a portrait phone.
+const portraitStops = [
+  [0.21, 0.554],
+  [0.549, 0.799],
+  [0.813, 0.604],
+  [0.881, 0.406],
+  [0.528, 0.312],
 ]
 const storageKey = 'ml-chapter-1'
 let progress = 0
@@ -73,9 +81,12 @@ function frameRoom() {
   const w = $('room').clientWidth
   const h = $('room').clientHeight
   if (!w || !h) return
-  const [u, v] = stops[Math.min(progress, 4)]
-  const width = Math.max(w, (h * 1672) / 941)
-  const height = (width * 941) / 1672
+  const portrait = w / h < 0.78
+  $('inside').classList.toggle('portrait', portrait)
+  const [u, v] = (portrait ? portraitStops : stops)[Math.min(progress, 4)]
+  const aspect = portrait ? 941 / 1672 : 1672 / 941
+  const width = Math.max(w, h * aspect)
+  const height = width / aspect
   const clamp = (target, min, max) => Math.max(min, Math.min(max, target))
   const x = clamp(w / 2 - width * u, w - width, 0)
   const y = clamp(h * 0.52 - height * v, h - height, 0)
