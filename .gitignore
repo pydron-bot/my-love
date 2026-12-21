@@ -1,22 +1,12 @@
 node_modules/
-dist/
-preview/
-*.local
+dist-pages/
 playwright-report/
 test-results/
 .DS_Store
-dist-pages/
-
-# Private originals and editor data. Also protect the previous locations.
+*.local
+.env*
+/docs/
 /private/
-/gallery/art/
-/src/personal.*
-/src/keepsakes/
-/public/personal/
-/archive/christmas/public/personal/
-
-# Private birthday notebook, gallery notes and original outline
-/docs/design.md
-/docs/design/
-/docs/Birthday-Galleries.md
-/docs/archive/
+/preview/
+/archive/
+/dist/

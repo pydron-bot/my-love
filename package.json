@@ -3,30 +3,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "studio": "node scripts/studio.mjs",
-    "gallery": "node scripts/studio.mjs",
-    "build:gallery": "node scripts/gallery.mjs",
-    "test:gallery": "node tests/gallery.mjs",
-    "test:studio": "node tests/studio-access.mjs && node tests/studio.mjs",
     "build:pages": "node scripts/build-pages.mjs",
     "preview:pages": "vite preview --outDir dist-pages --base /my-love/ --host 127.0.0.1",
-    "test:pages": "node tests/dedication.mjs",
-    "dev": "vite archive/christmas --host 127.0.0.1",
-    "build": "vite build archive/christmas && node archive/christmas/scripts/pack.mjs",
-    "preview": "vite preview archive/christmas --host 127.0.0.1",
-    "test": "node archive/christmas/tests/ornaments.mjs && node archive/christmas/tests/story.mjs",
-    "build:christmas": "node archive/christmas/scripts/build-christmas.mjs",
-    "seal:story": "node archive/christmas/scripts/seal-story.mjs"
+    "test:pages": "node tests/dedication.mjs"
   },
   "devDependencies": {
-    "marked": "^18.0.12",
     "playwright": "1.63.0",
     "vite": "8.4.3"
   },
   "dependencies": {
-    "@fontsource/cormorant-garamond": "^5.3.1",
-    "@fontsource/great-vibes": "^5.3.1",
-    "@fontsource/jost": "^5.3.1",
-    "three": "^0.186.1"
+    "@fontsource/great-vibes": "^5.3.1"
   }
 }
