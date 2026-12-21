@@ -68,3 +68,15 @@ h1 {
     font-size: min(14.4vw, 115px);
   }
 }
+
+main {
+  align-content: center;
+  gap: min(1.4svh, 2vw);
+}
+canvas {
+  position: relative;
+  z-index: 1;
+  width: min(60vw, 43svh, 430px);
+  height: auto;
+  background: radial-gradient(ellipse, #ff63993d, #db4b9a12 52%, transparent 72%);
+}
