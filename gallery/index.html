@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#3b2137" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>A Gallery of Rosemary · April 24</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <canvas id="hall" aria-label="Walk through Rosemary’s birthday gallery" tabindex="0"></canvas>
+    <div id="veil"></div>
+    <svg style="position: absolute; width: 0; height: 0" aria-hidden="true">
+      <symbol id="left" viewBox="0 0 24 24"><path d="M14.5 5 7.5 12l7 7" /></symbol>
+      <symbol id="right" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7" /></symbol>
+      <symbol id="note" viewBox="0 0 24 24">
+        <path d="M8 17V5l12-3v12M8 9l12-3" />
+        <ellipse cx="5.1" cy="18.2" rx="3" ry="2.5" />
+        <ellipse cx="17.1" cy="15.2" rx="3" ry="2.5" />
+      </symbol>
+      <symbol id="plan" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="8" rx="1" />
+        <rect x="14" y="3" width="7" height="5" rx="1" />
+        <rect x="3" y="15" width="7" height="6" rx="1" />
+        <rect x="14" y="12" width="7" height="9" rx="1" />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" /></symbol>
+      <symbol id="star" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M12 0C13 9 15 11 24 12 15 13 13 15 12 24 11 15 9 13 0 12 9 11 11 9 12 0Z"
+        />
+      </symbol>
+      <symbol id="mail" viewBox="0 0 24 24">
+        <rect x="2" y="5" width="20" height="14" rx="2" />
+        <path d="m3 6 9 7 9-7" />
+      </symbol>
+    </svg>
+    <header>
+      <button id="home" title="Return to the entrance" aria-label="Return to the gallery entrance">
+        <span>A gallery of</span><strong>Rosemary</strong>
+      </button>
+      <div id="tavernSign"><span class="label" id="evening"></span>Tavern of Fine Arts</div>
+      <nav>
+        <button class="round" id="closer" aria-label="Look closer" title="Look closer">
+          <svg viewBox="0 0 24 24">
+            <circle cx="10.5" cy="10.5" r="7" />
+            <path d="m16 16 5 5M7 10.5h7" />
+            <path id="plus" d="M10.5 7v7" />
+          </svg>
+        </button>
+        <button class="round" id="motion" aria-label="Pause animation">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" /></svg>
+        </button>
+        <button class="round" id="sound" aria-label="Play quartet" title="Play quartet" aria-pressed="false">
+          <svg><use href="#note" /></svg>
+        </button>
+        <button class="round" id="guide" aria-label="Gallery guide" title="Gallery guide">
+          <svg><use href="#plan" /></svg>
+        </button>
+      </nav>
+    </header>
+    <div id="rooms">
+      <button id="backRoom" aria-label="Previous gallery">
+        <svg><use href="#left" /></svg>
+      </button>
+      <button id="roomTitle"><span id="number"></span><span id="roomName"></span></button>
+      <button id="nextRoom" aria-label="Next gallery">
+        <svg><use href="#right" /></svg>
+      </button>
+    </div>
+    <div id="constellation"></div>
+    <div id="pins"></div>
+    <div id="garden" hidden></div>
+    <div id="inscription"></div>
+    <button id="bella" hidden>♡ Bella</button>
+    <footer>
+      <button id="snapshot" class="round" hidden>Our photograph</button>
+      <div id="tip">Drag to look around · Tap the floor to walk</div>
+      <div id="tour">
+        <button id="prev" aria-label="Previous view">
+          <svg><use href="#left" /></svg>
+        </button>
+        <button id="center" aria-label="Recenter view" title="Recenter view">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="7" />
+            <path d="M12 2v5m0 10v5M2 12h5m10 0h5" />
+          </svg>
+        </button>
+        <button id="action">
+          <span id="count">April 24 · 2027</span><span id="title">Begin the walk</span>
+        </button>
+        <button id="next" aria-label="Next view">
+          <svg><use href="#right" /></svg>
+        </button>
+      </div>
+      <div id="progress" aria-label="Paintings"></div>
+    </footer>
+    <dialog id="photograph" aria-label="Our proposal">
+      <img alt="" />
+      <p>Photographed by the owner of the Tavern of Fine Arts</p>
+      <button class="round" aria-label="Close photograph">
+        <svg><use href="#close" /></svg>
+      </button>
+    </dialog>
+    <dialog id="panel" aria-labelledby="heading">
+      <button class="round" id="dismiss" aria-label="Close">
+        <svg><use href="#close" /></svg>
+      </button>
+      <div id="art"></div>
+      <div id="paper">
+        <span class="label" id="date"></span>
+        <h2 id="heading"></h2>
+        <div id="words"></div>
+        <div id="activity"></div>
+        <div id="extras"></div>
+        <button id="play" class="line">Listen to the quartet</button>
+        <button id="continue"></button>
+      </div>
+    </dialog>
+    <div id="loading">
+      <span>A birthday gallery for</span><strong>Rosemary</strong
+      ><span id="status">Opening the gallery…</span>
+    </div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

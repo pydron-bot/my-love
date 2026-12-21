@@ -9,3 +9,6 @@ test-results/
 .DS_Store
 src/keepsakes/
 dist-pages/
+
+# Local birthday gallery artwork and standalone build
+gallery/art/

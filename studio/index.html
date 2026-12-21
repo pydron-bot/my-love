@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Rosemary · Gallery studio</title>
+    <link rel="stylesheet" href="/studio.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header>
+      <div class="brand"><b>R</b> Gallery studio</div>
+      <span id="status" role="status">Opening…</span>
+      <button id="history">History</button>
+      <button id="download">Download HTML</button>
+      <button id="preview">Preview ↗</button>
+      <button id="save" class="primary">Save changes</button>
+    </header>
+    <main>
+      <aside>
+        <small>Rosemary’s birthday</small>
+        <h1>Galleries</h1>
+        <nav id="rooms"></nav>
+        <button id="addRoom">＋ Add a gallery</button>
+        <button id="letter">♡ &nbsp; Birthday letter</button>
+        <div class="references">
+          <a href="/design" target="_blank" rel="noopener">Design document ↗</a>
+          <a href="/outline" target="_blank" rel="noopener">Original outline ↗</a>
+        </div>
+        <p>
+          Saved on the gallery server. Nothing here publishes to the live site. Downloaded copies contain private
+          content without a password.
+        </p>
+      </aside>
+      <section id="edit"></section>
+    </main>
+    <dialog id="picker">
+      <form method="dialog"><button aria-label="Close">✕</button></form>
+      <h2 id="pickTitle"></h2>
+      <div id="choices"></div>
+    </dialog>
+    <script type="module" src="/studio.js"></script>
+  </body>
+</html>
