@@ -102,7 +102,7 @@ export function snow(scene) {
   canvas.width = w * scale
   canvas.height = h * scale
   ctx.scale(scale, scale)
-  if (scene === 'room') return
+  if (scene !== 'cover') return
   const flakes = Array.from({ length: Math.min(170, Math.ceil((w * h) / 6500)) }, () => [
     Math.random() * w,
     Math.random() * h,

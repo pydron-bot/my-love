@@ -10,7 +10,9 @@ import { notes, tributes, media } from '#story'
 const opened = new Set()
 const $ = (id) => document.getElementById(id)
 const dialog = document.querySelector('dialog')
-const originalWish = $('paris').querySelector('p').textContent
+const originalHeading = $('finale').querySelector('h2').innerHTML
+const originalInvitation = $('finale').querySelector('p').textContent
+const originalButton = $('letter').innerHTML
 const arrow = '<svg aria-hidden="true"><use href="#arrow"/></svg>'
 const heart = '<svg aria-hidden="true"><use href="#heart"/></svg>'
 const stops = [
@@ -18,7 +20,7 @@ const stops = [
   [0.537, 0.872, 'Open the envelope', 'Read the envelope'],
   [0.856, 0.716, 'Unwrap the little gift', 'Unwrap the gift'],
   [0.904, 0.316, 'Touch the pink bow', 'Explore the tree'],
-  [0.535, 0.285, 'Look through the window', 'Look outside'],
+  [0.52, 0.48, 'Touch the quartet', 'Visit the quartet'],
 ]
 // The narrower illustration shows the whole quartet on a portrait phone.
 const portraitStops = [
@@ -26,7 +28,7 @@ const portraitStops = [
   [0.549, 0.799],
   [0.813, 0.604],
   [0.881, 0.406],
-  [0.528, 0.312],
+  [0.494, 0.445],
 ]
 const storageKey = 'ml-chapter-1'
 let progress = 0
@@ -47,15 +49,15 @@ function save(value) {
 function changeScene(scene, moveFocus = true) {
   if (dialog.open) dialog.close()
   $('stage').dataset.scene = scene
-  for (const id of ['cover', 'room', 'paris']) $(id).hidden = scene !== id
+  for (const id of ['cover', 'room', 'finale']) $(id).hidden = scene !== id
   $('back').hidden = scene === 'cover'
-  $('back').ariaLabel = scene === 'paris' ? 'Return to the Tavern' : 'Return to the beginning'
+  $('back').ariaLabel = scene === 'finale' ? 'Return to the Tavern' : 'Return to the beginning'
   $('restart').hidden = progress === 0
   $('begin').innerHTML = (progress ? 'Continue' : 'Step inside') + arrow
   if (scene === 'room') setRoom()
   snow(scene)
   if (moveFocus)
-    $(scene === 'paris' ? 'letter' : scene === 'room' ? 'spark' : 'begin').focus({ preventScroll: true })
+    $(scene === 'finale' ? 'letter' : scene === 'room' ? 'spark' : 'begin').focus({ preventScroll: true })
 }
 
 function setRoom() {
@@ -120,7 +122,7 @@ function showDialog(title, date) {
 function visit(index) {
   if (index === 4) {
     save(5)
-    changeScene('paris')
+    changeScene('finale')
     music.chime()
   } else if (index === 0 && !progress) piano()
   else readNote(index)
@@ -186,10 +188,10 @@ function readNote(index) {
   }
   $('next').innerHTML =
     (last
-      ? 'Back to Paris'
+      ? 'Close my letter'
       : index < progress
         ? 'Back to the Tavern'
-        : ['Find our table', 'Look under the tree', 'One more memory', 'A little wish'][index]) + arrow
+        : ['Find our table', 'Look under the tree', 'One more memory', 'Back to the quartet'][index]) + arrow
   $('next').onclick = () => finishNote(index)
 }
 
@@ -258,7 +260,7 @@ function showOrnaments(returningTo) {
     }
     ornaments.append(button)
   })
-  $('next').innerHTML = (progress > 3 ? 'Back to the Tavern' : 'A little wish') + arrow
+  $('next').innerHTML = (progress > 3 ? 'Back to the Tavern' : 'Back to the quartet') + arrow
   $('next').onclick = () => finishNote(3)
   if (returningTo !== undefined) ornaments.children[returningTo].focus()
 }
@@ -267,9 +269,9 @@ function finishNote(index) {
   const last = index === 4
   dialog.close()
   if (last) {
-    $('paris').classList.add('finished')
-    $('paris').querySelector('h2').innerHTML = '<em>I love you,</em>Rosemary'
-    $('paris').querySelector('p').textContent = 'Merry Christmas, my love.'
+    $('finale').classList.add('finished')
+    $('finale').querySelector('h2').innerHTML = '<em>I love you,</em>Rosemary'
+    $('finale').querySelector('p').textContent = 'Merry Christmas, my love.'
     $('letter').innerHTML = 'Read again ' + heart
     music.chime()
     $('letter').focus()
@@ -283,19 +285,19 @@ dialog.addEventListener('close', stopMedia)
 $('close').onclick = () => dialog.close()
 $('spark').onclick = () => visit(Math.min(progress, 4))
 $('letter').onclick = () => readNote(4)
-$('back').onclick = () => changeScene($('paris').hidden ? 'cover' : 'room')
+$('back').onclick = () => changeScene($('finale').hidden ? 'cover' : 'room')
 $('sound').onclick = () => music.toggle()
 $('begin').onclick = () => {
   music.start()
-  changeScene(progress === 5 ? 'paris' : 'room')
+  changeScene(progress === 5 ? 'finale' : 'room')
 }
 $('restart').onclick = () => {
   opened.clear()
   save(0)
-  $('paris').classList.remove('finished')
-  $('paris').querySelector('h2').innerHTML = '<em>Someday,</em>Paris'
-  $('paris').querySelector('p').textContent = originalWish
-  $('letter').innerHTML = 'One last letter ' + arrow
+  $('finale').classList.remove('finished')
+  $('finale').querySelector('h2').innerHTML = originalHeading
+  $('finale').querySelector('p').textContent = originalInvitation
+  $('letter').innerHTML = originalButton
   $('begin').click()
 }
 changeScene('cover', false)

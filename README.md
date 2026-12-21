@@ -67,4 +67,4 @@ Each ornament needs a name or preferred signature in `from` and the original wor
 ]
 ```
 
-For a Vietnamese message, add `"lang": "vi"` and optionally an English version in `translation`. An optional unique `id` connects the message to files such as `ornament-01.m4a` or `ornament-01.jpg` in the same folder. The hearts fill as Rosemary opens messages during her visit. She can continue to Paris at any point or revisit the collection through the fourth heart in the Tavern.
+For a Vietnamese message, add `"lang": "vi"` and optionally an English version in `translation`. An optional unique `id` connects the message to files such as `ornament-01.m4a` or `ornament-01.jpg` in the same folder. The hearts fill as Rosemary opens messages during her visit. She can continue to the dance invitation at any point or revisit the collection through the fourth heart in the Tavern.

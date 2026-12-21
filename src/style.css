@@ -105,13 +105,13 @@ svg {
 #scenery #inside.portrait {
   background-image: url('./art/room-portrait.webp');
 }
-#scenery #future {
-  background-image: linear-gradient(90deg, #120b19ae, transparent 72%), url('./art/paris.webp');
+#scenery #table {
+  background-image: linear-gradient(90deg, #120b19ae, transparent 72%), url('./art/dance.webp');
   background-position: 72% 50%;
 }
 [data-scene='cover'] #outside,
 [data-scene='room'] #inside,
-[data-scene='paris'] #future {
+[data-scene='finale'] #table {
   opacity: 1;
 }
 .round {
@@ -218,7 +218,7 @@ svg {
   max-width: 90%;
   text-wrap: balance;
 }
-#paris p {
+#finale p {
   max-width: min(24ch, 90%);
   margin-top: 0.2em;
 }
@@ -528,7 +528,7 @@ article .caption {
   }
 }
 @media (max-aspect-ratio: 1/1) {
-  #scenery :is(#outside, #future) {
+  #scenery :is(#outside, #table) {
     height: 59%;
     background-position: 97% center;
     mask-image: linear-gradient(black 75%, transparent);
@@ -536,9 +536,9 @@ article .caption {
   #scenery #outside {
     background-image: url('./art/cover.webp');
   }
-  #scenery #future {
-    background-image: url('./art/paris.webp');
-    background-position: 97% center;
+  #scenery #table {
+    background-image: url('./art/dance.webp');
+    background-position: 90% center;
   }
   #stage {
     background: radial-gradient(ellipse at 50% 60%, #322137, #0c0d1c 85%);
@@ -588,10 +588,10 @@ article .caption {
   .guide {
     width: calc(100% - 135px);
   }
-  #paris .headline {
+  #finale .headline {
     top: 73%;
   }
-  #paris p {
+  #finale p {
     max-width: 85%;
   }
   #cover:has(#restart:not([hidden])) .headline {
@@ -705,7 +705,7 @@ article .caption {
   #cover:has(#restart:not([hidden])) .headline {
     top: 74%;
   }
-  #scenery :is(#outside, #future) {
+  #scenery :is(#outside, #table) {
     height: 55%;
   }
   .headline p {
@@ -722,10 +722,10 @@ article .caption {
   inset: -19px -32px;
   border-radius: 50%;
 }
-#paris.finished .headline {
+#finale.finished .headline {
   animation: appear 1.2s ease;
 }
-#paris.finished p {
+#finale.finished p {
   margin-top: 0.55em;
   margin-bottom: 1em;
 }

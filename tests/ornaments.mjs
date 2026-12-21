@@ -68,7 +68,7 @@ try {
     assert.equal(await page.locator('#ornaments .opened').count(), 1)
     await page.tap('#next')
     await page.tap('#spark')
-    assert.ok(await page.locator('#paris').isVisible())
+    assert.ok(await page.locator('#finale').isVisible())
     assert.deepEqual(errors, [])
     await page.close()
     console.log('Ornaments passed', width, height)

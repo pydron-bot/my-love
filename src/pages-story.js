@@ -38,9 +38,9 @@ export const notes = [
     title: 'My Rosemary,',
     date: 'Christmas 2026',
     text: [
-      'I hope we get to sit on that balcony in Paris someday. I can already tell you which way I’ll be looking.',
-      'At you.',
-      'Until then, can I have a dance in our living room?',
+      'When we first talked about music, I had no idea that one day I’d be dancing with you at our wedding.',
+      'I’m still in love with you. I still dream of seeing Paris with you someday.',
+      'Tonight, can I put on our wedding song and have one more dance with you in our living room?',
       'Merry Christmas, my love.',
     ],
   },

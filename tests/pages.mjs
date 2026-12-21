@@ -69,10 +69,11 @@ try {
       await click('#next')
     }
     await click('#spark')
+    assert.match(await story.locator('#finale h2').textContent(), /One more dance/)
     await click('#letter')
-    assert.match(await story.locator('#content').innerText(), /balcony in Paris/)
+    assert.match(await story.locator('#content').innerText(), /dance with you in our living room/)
     await click('#next')
-    assert.ok(await story.locator('#paris.finished').isVisible())
+    assert.ok(await story.locator('#finale.finished').isVisible())
     await page.reload()
     await page.locator('#password').waitFor()
     assert.equal(await page.locator('iframe').count(), 0)
