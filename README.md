@@ -103,9 +103,9 @@ For a local-only development session with the service stopped, use Node 22.12+ a
 
 ### Files and privacy
 
-Edit `gallery/art/design.md` for the overview and `gallery/art/design/` for the seven gallery notes and preparation checklist. The studio reads these Markdown files on each visit. The original outline is preserved in `gallery/art/Birthday-Galleries.md`.
+Edit `docs/design.md` for the overview and `docs/design/` for the seven gallery notes and preparation checklist. The studio reads these Markdown files on each visit. The original outline is preserved in `docs/Birthday-Galleries.md`.
 
-The studio updates `gallery/art/story.json`, stores new files in `gallery/art/uploads/` and saves earlier drafts in `gallery/art/history/`. Removing a keepsake leaves the file available for earlier drafts. These paths and `src/keepsakes/` stay outside Git. A clone without the private files cannot run this studio. Keep the local `gallery/art/` folder, including its textures and images, and the original `src/keepsakes/` in your private backup.
+The studio updates `gallery/art/story.json`, stores new files in `gallery/art/uploads/` and saves earlier drafts in `gallery/art/history/`. Removing a keepsake leaves the file available for earlier drafts. These paths and `src/keepsakes/` stay outside Git. A clone without the private files cannot run this studio. Include the private `docs/` files, `gallery/art/` folder and original `src/keepsakes/` in your private backup.
 
 **Download HTML** makes a standalone copy of the visible galleries. Keep this file private. It is unencrypted, and its contents can be read by anyone with the file. No publishing happens in this editor. GitHub Pages builds only the public dedication. The local studio accepts JPEG, PNG, WebP, M4A, MP3, MP4 and WebM files up to 50 MB each. The standalone export allows 100 MB total referenced media before encoding. Use short clips and web-sized images for phones.
 

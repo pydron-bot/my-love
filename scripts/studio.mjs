@@ -11,7 +11,7 @@ import { pathToFileURL } from 'node:url'
 const pages = {
   '/': ['studio/index.html', 'text/html; charset=utf-8'],
   '/design.css': ['studio/design.css', 'text/css; charset=utf-8'],
-  '/outline': ['gallery/art/Birthday-Galleries.md', 'text/plain; charset=utf-8'],
+  '/outline': ['docs/Birthday-Galleries.md', 'text/plain; charset=utf-8'],
   '/studio.js': ['studio/studio.js', 'text/javascript; charset=utf-8'],
   '/studio.css': ['studio/studio.css', 'text/css'],
   '/jost.woff2': ['node_modules/@fontsource/jost/files/jost-latin-400-normal.woff2', 'font/woff2'],
@@ -23,8 +23,8 @@ const pages = {
 // Keep the same relative links in the studio and in local Markdown readers.
 const markdown = new Marked({ renderer: { html: () => '', image: () => '' } })
 function designFile(url) {
-  if (url === '/design' || url === '/design.md') return 'gallery/art/design.md'
-  if (/^\/design\/(?:0[1-7]-[a-z-]+|preparation)\.md$/.test(url)) return 'gallery/art' + url
+  if (url === '/design' || url === '/design.md') return 'docs/design.md'
+  if (/^\/design\/(?:0[1-7]-[a-z-]+|preparation)\.md$/.test(url)) return 'docs' + url
 }
 function designPage(file) {
   check(existsSync(file), 'Missing design page.', 404)

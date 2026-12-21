@@ -59,6 +59,7 @@ try {
   )
   assert.equal(await status('/story', { 'Sec-Fetch-Site': 'cross-site' }), 403)
   assert.equal(await status('/story', { 'X-Forwarded-For': '100.80.1.2' }), 403)
+  assert.equal(await status('/outline'), 200)
   const index = await (await fetch(base + '/design')).text()
   const galleries = [...index.matchAll(/href="(design\/0[1-7]-[a-z-]+\.md)"/g)].map((m) => m[1])
   assert.equal(new Set(galleries).size, 7)

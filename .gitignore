@@ -12,3 +12,9 @@ dist-pages/
 
 # Local birthday gallery artwork and standalone build
 gallery/art/
+
+# Private birthday notebook, gallery notes and original outline
+/docs/design.md
+/docs/design/
+/docs/Birthday-Galleries.md
+/docs/archive/
