@@ -23,4 +23,4 @@ const lock = {
   iv: base64(iv),
   protectedKey: base64(protectedKey),
 }
-await writeFile('gate/lock.json', JSON.stringify(lock, null, 2) + '\n')
+await writeFile('archive/christmas/gate/lock.json', JSON.stringify(lock, null, 2) + '\n')

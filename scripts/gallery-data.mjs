@@ -22,7 +22,7 @@ export const types = {
 export function check(ok, message, status = 400) {
   if (!ok) throw Object.assign(new Error(message), { status })
 }
-export function library(folder = 'gallery/art') {
+export function library(folder = 'private/gallery') {
   const file = join(folder, 'story.json'),
     uploads = join(folder, 'uploads'),
     backup = join(folder, 'history')
@@ -36,7 +36,7 @@ export function library(folder = 'gallery/art') {
   }
   mkdirSync(uploads, { recursive: true })
   mkdirSync(backup, { recursive: true })
-  for (const dir of ['src/art', 'src/keepsakes', 'gallery/art/images', uploads]) {
+  for (const dir of ['assets/story', 'private/keepsakes', 'private/gallery/images', uploads]) {
     for (const name of readdirSync(dir)) register(dir, name)
   }
   function validate(data) {

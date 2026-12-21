@@ -9,11 +9,11 @@ import { template } from './gallery.mjs'
 import { pathToFileURL } from 'node:url'
 
 const pages = {
-  '/': ['studio/index.html', 'text/html; charset=utf-8'],
-  '/design.css': ['studio/design.css', 'text/css; charset=utf-8'],
+  '/': ['apps/studio/index.html', 'text/html; charset=utf-8'],
+  '/design.css': ['apps/studio/design.css', 'text/css; charset=utf-8'],
   '/outline': ['docs/Birthday-Galleries.md', 'text/plain; charset=utf-8'],
-  '/studio.js': ['studio/studio.js', 'text/javascript; charset=utf-8'],
-  '/studio.css': ['studio/studio.css', 'text/css'],
+  '/studio.js': ['apps/studio/studio.js', 'text/javascript; charset=utf-8'],
+  '/studio.css': ['apps/studio/studio.css', 'text/css'],
   '/jost.woff2': ['node_modules/@fontsource/jost/files/jost-latin-400-normal.woff2', 'font/woff2'],
   '/display.woff2': [
     'node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-italic.woff2',

@@ -11,18 +11,19 @@ await mkdir('preview', { recursive: true })
 const root = await mkdtemp(resolve('preview', 'test-'))
 const browser = await chromium.launch()
 try {
-  await mkdir(resolve(root, 'src/keepsakes'), { recursive: true })
+  await mkdir(resolve(root, 'private/keepsakes'), { recursive: true })
   for (const file of [
     'index.html',
     'src/main.js',
     'src/pages-story.js',
     'src/local-story.js',
     'src/ambience.js',
-    'src/art',
+    'assets/story',
     'src/style.css',
     'vite.config.js',
   ]) {
-    await cp(file, resolve(root, file), { recursive: true })
+    const path = file === 'assets/story' ? file : 'archive/christmas/' + file
+    await cp(path, resolve(root, path), { recursive: true })
   }
   const fixtures = ['Thoughtful', 'Brave', 'Stylish', 'Generous', 'Organized', 'Loving'].map((word, i) => ({
     word,
@@ -31,13 +32,13 @@ try {
     lang: 'vi',
     translation: 'Test <test> & ♥',
   }))
-  await writeFile(resolve(root, 'src/keepsakes/ornaments.json'), JSON.stringify(fixtures))
+  await writeFile(resolve(root, 'private/keepsakes/ornaments.json'), JSON.stringify(fixtures))
   await writeFile(
-    resolve(root, 'src/personal.js'),
+    resolve(root, 'private/personal.js'),
     "export default Array(5).fill({title:'Test',date:'Test',text:['Test']})",
   )
-  await build({ root, logLevel: 'silent' })
-  execFileSync(process.execPath, [resolve('scripts/pack.mjs')], { cwd: root })
+  await build({ root: resolve(root, 'archive/christmas'), logLevel: 'silent' })
+  execFileSync(process.execPath, [resolve('archive/christmas/scripts/pack.mjs')], { cwd: root })
   for (const [width, height] of [
     [402, 874],
     [320, 568],

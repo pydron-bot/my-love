@@ -1,15 +1,15 @@
 import { studio } from '../scripts/studio.mjs'
 import { chromium } from 'playwright'
-import { mkdtempSync, copyFileSync, readFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, mkdtempSync, copyFileSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import assert from 'node:assert/strict'
 
 // Never save test edits to the owner's copy.
+mkdirSync('preview', { recursive: true })
 const sandbox = mkdtempSync('preview/test-studio-')
-copyFileSync('gallery/art/story.json', join(sandbox, 'story.json'))
-import { cpSync, existsSync } from 'node:fs'
-if (existsSync('gallery/art/uploads'))
-  cpSync('gallery/art/uploads', join(sandbox, 'uploads'), { recursive: true })
+copyFileSync('private/gallery/story.json', join(sandbox, 'story.json'))
+if (existsSync('private/gallery/uploads'))
+  cpSync('private/gallery/uploads', join(sandbox, 'uploads'), { recursive: true })
 const server = await studio(0, sandbox)
 const origin = 'http://127.0.0.1:' + server.address().port
 const b = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'] })
@@ -35,7 +35,7 @@ try {
   await p.waitForSelector('#rooms button')
   const title = 'A personal <note> </script> for you'
   await p.getByLabel('Gallery name').fill(title)
-  await p.locator('.columns input[type=file]').setInputFiles('gallery/art/images/art5.webp')
+  await p.locator('.columns input[type=file]').setInputFiles('private/gallery/images/art5.webp')
   await p.waitForFunction(() => document.querySelector('.columns img').src.match(/[0-9a-f-]{36}\.webp$/))
   await p.click('#save')
   await p.waitForFunction(() => document.querySelector('#status').textContent === 'Saved on server')

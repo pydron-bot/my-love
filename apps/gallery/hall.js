@@ -3,8 +3,8 @@ import { companion } from './bella.js'
 import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { Reflector } from 'three/addons/objects/Reflector.js'
-import atlasURL from './art/textures.webp'
-import horizonURL from './art/sky.webp'
+import atlasURL from '../../private/gallery/textures.webp'
+import horizonURL from '../../private/gallery/sky.webp'
 import { otherWorlds } from './worlds.js'
 
 const pi = Math.PI

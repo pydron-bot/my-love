@@ -22,7 +22,7 @@ main {
   display: grid;
   place-items: center;
   position: relative;
-  background: #161038 url('./terrace.webp') center / 100% 100% no-repeat;
+  background: #161038 url('../../../assets/terrace/terrace.webp') center / 100% 100% no-repeat;
   padding: max(6svh, env(safe-area-inset-top)) 0 max(10svh, env(safe-area-inset-bottom));
   overflow: hidden;
 }
@@ -192,7 +192,7 @@ dialog::backdrop {
 }
 @media (orientation: portrait) {
   main {
-    background-image: url('./terrace-portrait.webp');
+    background-image: url('../../../assets/terrace/terrace-portrait.webp');
   }
   .invitation {
     width: min(82vw, 570px);

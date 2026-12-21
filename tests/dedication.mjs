@@ -11,7 +11,8 @@ if (!process.argv[2]) {
 const server = process.argv[2]
   ? null
   : await preview({
-      mode: 'pages',
+      base: '/my-love/',
+      build: { outDir: 'dist-pages' },
       preview: { host: '127.0.0.1', port: 0 },
     })
 const browser = await chromium.launch()

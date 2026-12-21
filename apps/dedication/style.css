@@ -12,7 +12,7 @@ main {
   display: grid;
   place-items: center;
   position: relative;
-  background: #161038 url('../gate/terrace.webp') center / 100% 100% no-repeat;
+  background: #161038 url('../../assets/terrace/terrace.webp') center / 100% 100% no-repeat;
   padding: max(6svh, env(safe-area-inset-top)) 0 max(10svh, env(safe-area-inset-bottom));
   overflow: hidden;
 }
@@ -62,7 +62,7 @@ h1 {
 
 @media (orientation: portrait) {
   main {
-    background-image: url('../gate/terrace-portrait.webp');
+    background-image: url('../../assets/terrace/terrace-portrait.webp');
   }
   h1 {
     font-size: min(14.4vw, 115px);

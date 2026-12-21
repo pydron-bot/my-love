@@ -6,7 +6,8 @@ import { keyId, seal } from './seal.mjs'
 
 // Keep all plaintext story output in memory. Fail if a new asset isn't embedded.
 const result = await build({
-  mode: 'pages',
+  root: 'archive/christmas',
+  mode: 'locked',
   build: { write: false, assetsInlineLimit: Infinity, modulePreload: false },
 })
 const { output } = result
@@ -26,9 +27,9 @@ for (const file of output) {
 }
 
 // Assemble one download without opening the locally sealed letters or media.
-const media = (await readdir('sealed/media')).filter((file) => /^\d+\.json$/.test(file)).sort()
+const media = (await readdir('archive/christmas/sealed/media')).filter((file) => /^\d+\.json$/.test(file)).sort()
 if (!media.length) throw Error('Missing sealed media')
-const files = ['sealed/letters.json', ...media.map((file) => 'sealed/media/' + file)]
+const files = ['archive/christmas/sealed/letters.json', ...media.map((file) => 'archive/christmas/sealed/media/' + file)]
 const parts = []
 const chunks = []
 function append({ keyId: id, key, iv, data }) {
@@ -44,7 +45,7 @@ const name = 'chapter-' + createHash('sha256').update(payload).digest('hex').sli
 const outDir = resolve('preview/christmas')
 await build({
   configFile: false,
-  root: 'gate',
+  root: 'archive/christmas/gate',
   publicDir: false,
   base: '/my-love/',
   define: {

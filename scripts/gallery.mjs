@@ -7,7 +7,7 @@ import { library } from './gallery-data.mjs'
 export async function template() {
   const { output } = await build({
     configFile: false,
-    root: 'gallery',
+    root: 'apps/gallery',
     publicDir: false,
     base: './',
     build: { assetsInlineLimit: Infinity, write: false, modulePreload: false, target: 'es2022' },

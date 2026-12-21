@@ -1,17 +1,19 @@
 node_modules/
 dist/
 preview/
-public/personal/
-src/personal.*
 *.local
 playwright-report/
 test-results/
 .DS_Store
-src/keepsakes/
 dist-pages/
 
-# Local birthday gallery artwork and standalone build
-gallery/art/
+# Private originals and editor data. Also protect the previous locations.
+/private/
+/gallery/art/
+/src/personal.*
+/src/keepsakes/
+/public/personal/
+/archive/christmas/public/personal/
 
 # Private birthday notebook, gallery notes and original outline
 /docs/design.md

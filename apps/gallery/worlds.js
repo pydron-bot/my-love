@@ -1,5 +1,5 @@
 import * as T from 'three'
-import beach from './art/images/beach.webp'
+import beach from '../../private/gallery/images/beach.webp'
 
 const pi = Math.PI
 export function otherWorlds(loader, halo) {

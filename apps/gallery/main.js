@@ -3,7 +3,7 @@ import { MathUtils, Vector3 } from 'three'
 import { createHall, stops as normalStops } from './hall.js'
 import { dreamStops } from './worlds.js'
 import { notes } from './notes.js'
-import quartet from '../src/keepsakes/ring.mp3'
+import quartet from '../../private/keepsakes/ring.mp3'
 
 const $ = (id) => document.getElementById(id)
 const { rooms, letter, assets } = JSON.parse($('collection').textContent)

@@ -21,7 +21,7 @@ Use these instructions when `hostname -s` returns `hive1`. Check the commands in
 When delegating, run the CLI from the repository root. Give it a specific task, the files it may touch and the expected result. For example, Gemini in Antigravity can run this command if its terminal permissions allow it.
 
 ```sh
-codex exec --sandbox read-only "Review gallery/tavern/room.js for mobile rendering issues. Report findings only."
+codex exec --sandbox read-only "Review apps/gallery/tavern/room.js for mobile rendering issues. Report findings only."
 ```
 
 The lead agent reviews the result, runs the relevant checks and handles the commit and push. Ask helpers to leave edits uncommitted and avoid concurrent edits to the same files. Respect each tool’s sandbox and approval prompts. Keep private photos, messages, credentials and notebook content out of external requests unless the user authorizes sharing them.

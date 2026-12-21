@@ -6,7 +6,7 @@ const server = process.argv[2]
   ? null
   : await preview({
       build: { outDir: 'preview/christmas' },
-      mode: 'pages',
+      base: '/my-love/',
       preview: { host: '127.0.0.1', port: 0 },
     })
 const url = process.argv[2] || server.resolvedUrls.local[0]
