@@ -1,0 +1,54 @@
+# For Rosemary
+
+## GitHub Pages
+
+Push to `main` to build and publish [the public story](https://deeek.org/my-love/). The Pages source is GitHub Actions. The account domain already serves project paths, so leave the repository custom domain blank.
+
+Run `npm run build:pages` and `npm run preview:pages` to preview the public build at `/my-love/`. The workflow only uploads `dist-pages/`. Public wording lives in `src/pages-story.js`. The Pages build skips the local story module, personal media and the public directory. Everything committed to this repository is public.
+
+## Offline edition
+
+Open `preview/For Rosemary.html` in a desktop browser for the offline edition. The file contains all the private material, including any recordings. Keep it and the contents of `dist/` private. The offline edition is separate from GitHub Pages.
+
+## Working locally
+
+Use Node 22.12+ and run `npm ci` followed by `npm run dev`. Vite binds to the local computer. Run `npm run build` to refresh both the standalone file and the static web build in `dist/`. An iPhone can play the static build in Safari once hosted privately. Opening HTML in the Files preview may prevent scripts from running.
+
+`npm test` after building runs a local Chromium walkthrough on phone, tablet and desktop layouts. Install the matching browser first with `npx playwright install chromium` if needed. The test saves private screenshots in `preview/`.
+
+## Personalizing the chapter
+
+Edit `src/personal.js` for the wording and narration scripts. That file, personal media, screenshots and builds are ignored by Git. Back them up privately. A fresh clone uses the public story until you add the local notes file. Its default export is an ordered array of five objects with fields for `id`, `title`, `date`, `text` (paragraphs) and optionally `alt` for the photo.
+
+Add optional media to `src/keepsakes/`. Use each stem once per type, with lowercase extensions. For example, `date.jpg` and `date.m4a` appear with the first date letter. Keep media small since the entire chapter is packaged together. JPEG or WebP photos, short MP4 clips and M4A or MP3 voice memos work best. PNG is also supported.
+
+| File stem | Memory |
+| --- | --- |
+| music | How you met |
+| date | First date |
+| ring | Proposal and wedding |
+| home | Christmas and family |
+| love | Last letter |
+
+Play your recordings using the controls on the letter. The accompaniment quiets during playback. The instrumental is original. No commercial recordings are bundled.
+
+Use the top left arrow to go back and the hearts to revisit earlier notes. The cover has a restart option after the first note. Only the chapter position is saved locally, where the browser allows storage.
+
+## Friends and family
+
+The tree opens a collection of ornaments after the home letter when `src/keepsakes/ornaments.json` contains contributions. Keep this local file in the ignored keepsakes folder. An empty array `[]` or a missing file leaves the original chapter unchanged. Rebuild to include new messages.
+
+Each ornament needs a name or preferred signature in `from` and the original words in `message`. The optional `word` labels the ornament until it opens. Otherwise it shows the signature. A contributor who prefers anonymity can use a description such as “A friend”. Here is the format with placeholders.
+
+```json
+[
+  {
+    "word": "One short description",
+    "from": "Preferred signature",
+    "message": "The person's own words",
+    "id": "ornament-01"
+  }
+]
+```
+
+For a Vietnamese message, add `"lang": "vi"` and optionally an English version in `translation`. An optional unique `id` connects the message to files such as `ornament-01.m4a` or `ornament-01.jpg` in the same folder. The hearts fill as Rosemary opens messages during her visit. She can continue to Paris at any point or revisit the collection through the fourth heart in the Tavern.

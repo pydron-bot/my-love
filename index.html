@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#14111f" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>For Rosemary</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23eca6a5' d='M16 29C-12 9 9-3 16 8 23-3 44 9 16 29'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="heart" viewBox="0 0 24 24">
+        <path d="M12 21C8 17 2 13 2 7.8a5.2 5.2 0 0 1 10-1.6 5.2 5.2 0 0 1 10 1.6C22 13 16 17 12 21Z" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h20m-7-7 7 7-7 7" /></symbol>
+      <symbol id="star" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M12 0C13.5 9 15 10.5 24 12 15 13.5 13.5 15 12 24 10.5 15 9 13.5 0 12 9 10.5 10.5 9 12 0Z"
+        />
+      </symbol>
+      <symbol id="bow" viewBox="0 0 60 52">
+        <path
+          d="M26 18C15 7 4 1 2 10s2 18 7 18 14-1 18-5M34 18C45 7 56 1 58 10s-2 18-7 18-14-1-18-5M27 18q3-3 6 0l1 6q-4 2-8 0z"
+        />
+        <path
+          d="M26 21C16 16 5 12 5 20q0 5 8 5M34 21c10-5 21-9 21-1q0 5-8 5M27 25q-9 15-23 14l8 4v7q13-5 18-25 5 20 18 25v-7l8-4q-14 1-23-14"
+        />
+      </symbol>
+    </svg>
+    <main id="stage" data-scene="cover">
+      <div id="scenery" aria-hidden="true">
+        <div id="outside"></div>
+        <div id="inside"></div>
+        <div id="future"></div>
+      </div>
+      <canvas id="snow" aria-hidden="true"></canvas>
+      <button id="back" class="round" aria-label="Return to the beginning" hidden>
+        <svg><use href="#arrow" /></svg>
+      </button>
+      <button id="sound" class="round" aria-label="Turn music on" aria-pressed="false">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 9h4l5-4v14l-5-4H3z" />
+          <path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14" />
+          <path class="off" d="m16 10 5 5m0-5-5 5" />
+        </svg>
+      </button>
+      <section id="cover" class="page">
+        <div class="caption">
+          <svg><use href="#bow" /></svg>Chapter One <i></i> Christmas 2026
+        </div>
+        <div class="headline">
+          <div class="ornament">
+            <svg><use href="#heart" /></svg>
+          </div>
+          <h1><em>For</em>Rosemary</h1>
+          <p>I saved us a table where it all began.</p>
+          <button class="primary" id="begin">
+            Step inside <svg><use href="#arrow" /></svg>
+          </button>
+          <button class="link" id="restart" hidden>Start from the beginning</button>
+        </div>
+      </section>
+      <section id="room" class="page" hidden>
+        <div class="guide" aria-live="polite">
+          <div class="caption">Tavern of Fine Arts</div>
+          <h2 id="hint"></h2>
+        </div>
+        <button id="spark" aria-describedby="hint">
+          <svg><use href="#star" /></svg>
+        </button>
+        <nav id="memories" aria-label="Revisit a memory"></nav>
+      </section>
+      <section id="paris" class="page" hidden>
+        <div class="headline">
+          <div class="ornament">
+            <svg><use href="#heart" /></svg>
+          </div>
+          <h2><em>Someday,</em>Paris</h2>
+          <p>You’ve dreamed of this view for so long. I want to see your face the first time you see it.</p>
+          <button id="letter" class="primary">
+            One last letter <svg><use href="#arrow" /></svg>
+          </button>
+        </div>
+      </section>
+    </main>
+    <dialog aria-labelledby="heading">
+      <article>
+        <button id="close" aria-label="Close">
+          <svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5" /></svg>
+        </button>
+        <svg class="ribbon"><use href="#bow" /></svg>
+        <div class="caption" id="when"></div>
+        <h2 id="heading" tabindex="-1"></h2>
+        <div id="content"></div>
+        <div id="keyboard" hidden>
+          <div id="keys" role="group" aria-label="Piano keys"></div>
+          <p id="instruction" aria-live="polite">Play the three glowing notes, one at a time.</p>
+        </div>
+        <button id="next" class="primary"></button>
+      </article>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
