@@ -1,4 +1,4 @@
-// Only the text in this module is used for the public edition.
+// Sample text for local development without personal files.
 export const tributes = []
 export const media = {}
 export const notes = [

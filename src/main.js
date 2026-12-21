@@ -109,7 +109,8 @@ function stopMedia() {
 
 function showDialog(title, date) {
   stopMedia()
-  dialog.classList.remove('gallery')
+  dialog.classList.remove('gallery', 'album')
+  dialog.onkeydown = null
   $('heading').textContent = title
   $('when').textContent = date
   $('content').replaceChildren()
@@ -171,8 +172,7 @@ function piano() {
   light(keys[0])
 }
 
-function readNote(index) {
-  const note = notes[index]
+function readNote(index, note = notes[index]) {
   const last = index === 4
   showDialog(note.title, note.date)
   appendMedia(note)
@@ -180,6 +180,32 @@ function readNote(index) {
     const paragraph = document.createElement('p')
     paragraph.textContent = line
     $('content').append(paragraph)
+  }
+  if (note.dance) {
+    const listen = songLink(note.dance)
+    listen.className = 'dance-link'
+    listen.textContent = '“' + note.dance.title + '” on Apple Music ↗'
+    $('content').append(listen)
+  }
+  addAlbum(note.album, () => readNote(index, note))
+  if (note.tickets?.length) {
+    const peek = document.createElement('button')
+    peek.id = 'tickets'
+    peek.innerHTML = heart + 'Our ticket stubs' + arrow
+    peek.onclick = () => showTickets(index, 0)
+    $('content').append(peek)
+  }
+  if (note.program?.length) {
+    $('next').innerHTML = 'The songs I chose ' + arrow
+    $('next').onclick = () => showProgram(index)
+    return
+  }
+  if (note === notes[index].wedding) {
+    const back = document.createElement('button')
+    back.className = 'link'
+    back.textContent = 'See the quartet program'
+    back.onclick = () => showProgram(index)
+    $('content').append(back)
   }
   if (index === 3 && tributes.length) {
     $('next').innerHTML = 'See the ornaments ' + arrow
@@ -193,6 +219,171 @@ function readNote(index) {
         ? 'Back to the Tavern'
         : ['Find our table', 'Look under the tree', 'One more memory', 'Back to the quartet'][index]) + arrow
   $('next').onclick = () => finishNote(index)
+}
+
+function songLink(song) {
+  const link = document.createElement('a')
+  link.href = 'https://music.apple.com/us/song/' + song.track
+  link.target = '_blank'
+  link.rel = 'noopener noreferrer'
+  link.ariaLabel = song.title + ' by ' + song.artist + ', open in Apple Music'
+  link.onclick = () => {
+    stopMedia()
+    if ($('sound').getAttribute('aria-pressed') === 'true') music.toggle()
+  }
+  return link
+}
+
+function showProgram(index) {
+  const { date, program, wedding } = notes[index]
+  showDialog('Tavern of Fine Arts', date)
+  const dedication = document.createElement('div')
+  dedication.className = 'record-title'
+  dedication.textContent = 'A string quartet for Rosemary'
+  $('content').append(dedication)
+  const list = document.createElement('ol')
+  list.id = 'program'
+  list.ariaLabel = 'String quartet program'
+  for (const song of program) {
+    const row = document.createElement('li')
+    const link = songLink(song)
+    const artist = document.createElement('small')
+    artist.textContent = song.artist
+    link.append(song.title, artist)
+    if (song.track === wedding.dance.track) {
+      row.className = 'special'
+      link.insertAdjacentHTML('beforeend', heart)
+    }
+    row.append(link)
+    list.append(row)
+  }
+  const info = document.createElement('div')
+  info.className = 'program-info'
+  info.textContent = 'Tap a title to open it in Apple Music.'
+  $('content').append(list, info)
+  $('next').innerHTML = wedding.title + ' ' + arrow
+  $('next').onclick = () => readNote(index, wedding)
+}
+
+function addAlbum(album, returnTo) {
+  if (!album) return
+  const photos = album.photos
+    .map((photo) => ({
+      ...photo,
+      src: media['./keepsakes/' + photo.file],
+    }))
+    .filter((photo) => photo.src)
+  if (!photos.length) return
+
+  const open = document.createElement('button')
+  open.id = 'album'
+  open.innerHTML = '<img alt=""><span></span>' + arrow
+  open.querySelector('img').src = photos[0].src
+  open.querySelector('span').textContent = album.title
+  const count = document.createElement('small')
+  count.textContent = photos.length === 1 ? '1 photo' : photos.length + ' photos'
+  open.querySelector('span').append(count)
+  $('content').append(open)
+  open.onclick = () => {
+    showDialog(album.title, 'Our photographs')
+    dialog.classList.add('album')
+    const figure = document.createElement('figure')
+    figure.innerHTML = '<img draggable="false"><figcaption></figcaption>'
+    const photo = figure.querySelector('img')
+    const caption = figure.querySelector('figcaption')
+    const nav = document.createElement('nav')
+    nav.id = 'turn'
+    nav.ariaLabel = 'Browse photographs'
+    nav.innerHTML =
+      '<button aria-label="Previous photo">' +
+      arrow +
+      '</button><span aria-live="polite"></span><button aria-label="Next photo">' +
+      arrow +
+      '</button>'
+    $('content').append(figure, nav)
+    let position = 0
+    function turn(delta) {
+      position = (position + delta + photos.length) % photos.length
+      const current = photos[position]
+      photo.src = current.src
+      photo.alt = current.alt
+      caption.textContent = current.caption
+      nav.querySelector('span').textContent = position + 1 + ' of ' + photos.length
+    }
+    turn(0)
+    nav.hidden = photos.length === 1
+    nav.firstElementChild.onclick = () => turn(-1)
+    nav.lastElementChild.onclick = () => turn(1)
+    dialog.onkeydown = (event) => {
+      if (event.key === 'ArrowRight') turn(1)
+      if (event.key === 'ArrowLeft') turn(-1)
+    }
+    let start
+    figure.ontouchstart = (event) => {
+      start = event.touches.length === 1 ? event.touches[0] : null
+    }
+    figure.ontouchend = (event) => {
+      if (!start) return
+      const dx = event.changedTouches[0].clientX - start.clientX
+      const dy = event.changedTouches[0].clientY - start.clientY
+      if (Math.abs(dx) > Math.max(36, Math.abs(dy) * 1.5)) turn(dx < 0 ? 1 : -1)
+      start = null
+    }
+    $('next').textContent = 'Back to the story'
+    $('next').onclick = () => {
+      returnTo()
+      $('album').focus()
+    }
+  }
+}
+
+function showTickets(index, position) {
+  const tickets = notes[index].tickets
+  const ticket = tickets[position]
+  showDialog('Two seats together', 'Our ticket stubs')
+  const stub = document.createElement('div')
+  stub.className = 'stub'
+  stub.style.setProperty('--team', ticket.color)
+  stub.innerHTML =
+    '<div><small></small><strong></strong></div><aside>' + heart + '<small>Admit two</small></aside>'
+  stub.querySelector('small').textContent = ticket.sport
+  stub.querySelector('strong').textContent = ticket.title
+  const turn = document.createElement('nav')
+  turn.id = 'turn'
+  turn.ariaLabel = 'Browse ticket stubs'
+  const label = document.createElement('span')
+  label.textContent = position + 1 + ' of ' + tickets.length
+  function control(direction) {
+    const button = document.createElement('button')
+    button.ariaLabel = direction === 1 ? 'Next ticket' : 'Previous ticket'
+    button.innerHTML = arrow
+    button.onclick = () => {
+      const target = (position + direction + tickets.length) % tickets.length
+      music.note([60, 64, 67, 72][target % 4])
+      showTickets(index, target)
+      turnAfterChange(direction)
+    }
+    return button
+  }
+  function turnAfterChange(direction) {
+    const nav = $('turn')
+    const button = direction === 1 ? nav.lastElementChild : nav.firstElementChild
+    button.focus({ preventScroll: true })
+  }
+  turn.append(control(-1), label, control(1))
+  $('content').append(stub, turn)
+  appendMedia(ticket)
+  addAlbum(ticket.album, () => showTickets(index, position))
+  const line = document.createElement('p')
+  line.className = 'ticket-line'
+  line.ariaLive = 'polite'
+  line.textContent = ticket.message
+  $('content').append(line)
+  $('next').textContent = 'Back to our story'
+  $('next').onclick = () => {
+    readNote(index)
+    $('tickets').focus()
+  }
 }
 
 function appendMedia(note) {
@@ -213,6 +404,13 @@ function appendMedia(note) {
         music.duck(true)
       }
       item.onpause = () => music.duck([...dialog.querySelectorAll('audio,video')].some((el) => !el.paused))
+    }
+    if (tag === 'audio' && note.audioTitle) {
+      const label = document.createElement('div')
+      label.className = 'record-title'
+      label.textContent = note.audioTitle
+      item.setAttribute('aria-label', note.audioTitle)
+      $('content').append(label)
     }
     $('content').append(item)
   }

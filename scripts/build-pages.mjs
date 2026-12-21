@@ -1,9 +1,8 @@
 import { build } from 'vite'
 import { resolve } from 'node:path'
 import { createHash } from 'node:crypto'
-import { writeFile } from 'node:fs/promises'
-import { aes, rsa } from '../gate/keys.js'
-import lock from '../gate/lock.json' with { type: 'json' }
+import { readFile, readdir, writeFile } from 'node:fs/promises'
+import { keyId, seal } from './seal.mjs'
 
 // Keep all plaintext story output in memory. Fail if a new asset isn't embedded.
 const result = await build({
@@ -26,15 +25,22 @@ for (const file of output) {
   story = story.replace(tag[0], () => inline)
 }
 
-const key = await crypto.subtle.generateKey(aes, true, ['encrypt'])
-const iv = crypto.getRandomValues(new Uint8Array(12))
-const payload = await crypto.subtle.encrypt({ name: aes.name, iv }, key, new TextEncoder().encode(story))
-const publicKey = await crypto.subtle.importKey('spki', Buffer.from(lock.publicKey, 'base64'), rsa, false, [
-  'wrapKey',
-])
-const wrapped = await crypto.subtle.wrapKey('raw', key, publicKey, rsa.name)
-const name =
-  'chapter-' + createHash('sha256').update(new Uint8Array(payload)).digest('hex').slice(0, 16) + '.bin'
+// Assemble one download without opening the locally sealed letters or media.
+const media = (await readdir('sealed/media')).filter((file) => /^\d+\.json$/.test(file)).sort()
+if (!media.length) throw Error('Missing sealed media')
+const files = ['sealed/letters.json', ...media.map((file) => 'sealed/media/' + file)]
+const parts = []
+const chunks = []
+function append({ keyId: id, key, iv, data }) {
+  if (id !== keyId) throw Error('Lock changed. Seal the story and media again locally.')
+  const chunk = Buffer.from(data, 'base64')
+  parts.push({ key, iv, size: chunk.length })
+  chunks.push(chunk)
+}
+append(await seal(story))
+for (const file of files) append(JSON.parse(await readFile(file, 'utf8')))
+const payload = Buffer.concat(chunks)
+const name = 'chapter-' + createHash('sha256').update(payload).digest('hex').slice(0, 16) + '.bin'
 const outDir = resolve('dist-pages')
 await build({
   configFile: false,
@@ -42,12 +48,8 @@ await build({
   publicDir: false,
   base: '/my-love/',
   define: {
-    __CHAPTER__: JSON.stringify({
-      name,
-      iv: Buffer.from(iv).toString('base64'),
-      key: Buffer.from(wrapped).toString('base64'),
-    }),
+    __CHAPTER__: JSON.stringify({ name, parts }),
   },
   build: { outDir, emptyOutDir: true },
 })
-await writeFile(resolve(outDir, name), new Uint8Array(payload))
+await writeFile(resolve(outDir, name), payload)

@@ -48,7 +48,66 @@ try {
     for (let i = 1; i < 4; i++) {
       await click('#spark')
       await check('memory' + i)
+      if (await page.locator('#album').count()) {
+        await click('#album')
+        const total = Number((await page.locator('#turn span').textContent()).split(' ').at(-1))
+        const visited = new Set()
+        for (let j = 0; j < total; j++) {
+          const alt = await page.locator('figure img').evaluate(async (img) => {
+            await img.decode()
+            return img.alt
+          })
+          assert.ok(alt)
+          visited.add(alt)
+          if (j === 0 || j === 2 || j === total - 1) await check('photo' + j)
+          if (j === 0 && width === 402) {
+            const { x, y } = await page.locator('figure img').boundingBox()
+            const session = await page.context().newCDPSession(page)
+            for (const [type, dx] of [
+              ['touchStart', 200],
+              ['touchMove', 100],
+              ['touchEnd', 50],
+            ]) {
+              await session.send('Input.dispatchTouchEvent', {
+                type,
+                touchPoints: type === 'touchEnd' ? [] : [{ x: x + dx, y: y + 50 }],
+              })
+            }
+            await session.detach()
+          } else await page.keyboard.press('ArrowRight')
+        }
+        assert.equal(visited.size, total)
+        assert.equal(await page.locator('#turn span').textContent(), '1 of ' + total)
+        await click('#next')
+      }
+      if (await page.locator('#tickets').count()) {
+        await click('#tickets')
+        const title = await page.locator('.stub strong').textContent()
+        if (await page.locator('#album').count()) {
+          await click('#album')
+          await page.locator('figure img').evaluate((img) => img.decode())
+          await click('#next')
+        }
+        await click('#turn button:first-child')
+        await check('tickets')
+        await click('#turn button:last-child')
+        assert.equal(await page.locator('.stub strong').textContent(), title)
+        await click('#next')
+        assert.ok(await page.locator('#tickets').isVisible())
+      }
       await click('#next')
+      if (await page.locator('#program').count()) {
+        await check('program')
+        const tracks = page.locator('#program a')
+        assert.equal(await tracks.count(), 8)
+        const song = await page.locator('#program .special a').getAttribute('href')
+        await click('#next')
+        await check('dance')
+        assert.equal(await page.locator('.dance-link').getAttribute('href'), song)
+        await click('#content .link')
+        await click('#next')
+        await click('#next')
+      }
     }
     if (await page.locator('#ornaments').count()) await click('#next')
     await click('#spark')

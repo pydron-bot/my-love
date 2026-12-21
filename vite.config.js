@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url'
 
 export default defineConfig(({ mode }) => {
   const pages = mode === 'pages'
-  const story = pages ? './src/pages-story.js' : './src/local-story.js'
+  const story = pages ? './src/online-story.js' : './src/local-story.js'
   return {
     base: pages ? '/my-love/' : './',
     resolve: { alias: { '#story': fileURLToPath(new URL(story, import.meta.url)) } },

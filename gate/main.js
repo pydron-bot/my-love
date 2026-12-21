@@ -47,17 +47,24 @@ form.addEventListener('submit', async (event) => {
   try {
     const response = await fetch('./' + chapter.name)
     if (!response.ok) throw Error('Chapter unavailable')
-    const key = await crypto.subtle.unwrapKey('raw', bytes(chapter.key), privateKey, rsa.name, aes, false, [
-      'decrypt',
-    ])
-    const html = await crypto.subtle.decrypt(
-      { name: aes.name, iv: bytes(chapter.iv) },
-      key,
-      await response.arrayBuffer(),
+    const payload = new Uint8Array(await response.arrayBuffer())
+    let offset = 0
+    const decoder = new TextDecoder()
+    const [html, letters, ...attachments] = await Promise.all(
+      chapter.parts.map(async (part) => {
+        const data = payload.subarray(offset, offset + part.size)
+        offset += part.size
+        const key = await crypto.subtle.unwrapKey('raw', bytes(part.key), privateKey, rsa.name, aes, false, [
+          'decrypt',
+        ])
+        const plain = await crypto.subtle.decrypt({ name: aes.name, iv: bytes(part.iv) }, key, data)
+        return decoder.decode(plain)
+      }),
     )
     const frame = document.createElement('iframe')
     frame.title = 'For Rosemary'
-    frame.srcdoc = new TextDecoder().decode(html)
+    frame.gift = { ...JSON.parse(letters), media: Object.assign({}, ...attachments.map((s) => JSON.parse(s))) }
+    frame.srcdoc = html
     document.body.replaceChildren(frame)
   } catch {
     retry('The letter couldn’t load. Refresh this page and try again.')
