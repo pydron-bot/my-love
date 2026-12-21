@@ -37,6 +37,7 @@ try {
     const response = await page.goto(url)
     assert.equal(response.status(), 200)
     assert.equal(new URL(page.url()).pathname, '/my-love/')
+    await page.locator('#open').click()
     await page.locator('#password').waitFor()
     if (process.env.PREVIEW_DIR) {
       await page.evaluate(() => document.fonts.ready)
@@ -46,7 +47,7 @@ try {
     assert.equal(await page.locator('iframe').count(), 0)
     const enter = async (value) => {
       await page.fill('#password', value)
-      if (width === 402) await page.tap('button')
+      if (width === 402) await page.tap('form button')
       else await page.press('#password', 'Enter')
     }
     await enter('123')
@@ -123,6 +124,7 @@ try {
     await click('#next')
     assert.ok(await story.locator('#finale.finished').isVisible())
     await page.reload()
+    await page.locator('#open').click()
     await page.locator('#password').waitFor()
     assert.equal(await page.locator('iframe').count(), 0)
     assert.equal(await page.inputValue('#password'), '')

@@ -3,13 +3,41 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#161323" />
+    <meta name="theme-color" content="#140f3a" />
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" href="data:," />
     <title>For Rosemary</title>
   </head>
   <body>
     <main>
+      <section class="invitation" aria-labelledby="dedication">
+        <time datetime="2027-04-24T00:00:00-05:00">April 24, 2027</time>
+        <h1 id="dedication">For Rosemary</h1>
+        <p id="greeting">Counting down to your birthday</p>
+        <div id="countdown" role="timer" aria-label="Time until your birthday" hidden>
+          <div><span>00</span> Days</div>
+          <div><span>00</span> Hours</div>
+          <div><span>00</span> Minutes</div>
+          <div><span>00</span> Seconds</div>
+        </div>
+        <div class="flourish" aria-hidden="true">
+          <svg viewBox="0 0 26 24">
+            <path d="M13 22C10 19 2 13 2 7a5.6 5.6 0 0 1 11-1 5.6 5.6 0 0 1 11 1c0 6-8 12-11 15Z" />
+          </svg>
+        </div>
+        <button id="open" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 26 22" aria-hidden="true">
+            <rect x="1.5" y="3" width="23" height="16" rx="2" />
+            <path d="M2 4l11 8 11-8M2 18l8-8m14 8-8-8" />
+          </svg>
+          A Christmas letter
+        </button>
+      </section>
+    </main>
+    <dialog aria-labelledby="letter-title">
+      <button type="button" id="close" aria-label="Back to the countdown">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5" /></svg>
+      </button>
       <form method="post" novalidate>
         <svg class="letter" viewBox="0 0 116 79" aria-hidden="true">
           <rect x="17" y="18" width="82" height="54" rx="4" />
@@ -20,10 +48,11 @@
             d="M9 8q1 8 7 9-6 1-7 9-1-8-7-9 6-1 7-9M103 0q1 9 8 10-7 1-8 10-1-9-8-10 7-1 8-10M110 37q0 5 5 6-5 1-5 6 0-5-5-6 5-1 5-6"
           />
         </svg>
-        <h1>For Rosemary</h1>
+        <h2 id="letter-title">For Rosemary</h2>
         <label for="password">Enter the password</label>
         <input
           id="password"
+          autofocus
           type="password"
           inputmode="numeric"
           maxlength="6"
@@ -37,9 +66,9 @@
           Open my letter <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20m-7-7 7 7-7 7" /></svg>
         </button>
         <p id="status" role="status" aria-live="polite"></p>
-        <noscript>Turn on JavaScript to open your letter.</noscript>
       </form>
-    </main>
+    </dialog>
+    <noscript>Turn on JavaScript to see the countdown and open your letter.</noscript>
     <script type="module" src="./main.js"></script>
   </body>
 </html>
