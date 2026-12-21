@@ -5,6 +5,7 @@ import assert from 'node:assert/strict'
 const server = process.argv[2]
   ? null
   : await preview({
+      build: { outDir: 'preview/christmas' },
       mode: 'pages',
       preview: { host: '127.0.0.1', port: 0 },
     })

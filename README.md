@@ -2,23 +2,27 @@
 
 ## GitHub Pages
 
-Push to `main` to build and publish [the password-protected story](https://deeek.org/my-love/). The Pages source is GitHub Actions. The account domain already serves project paths, so leave the repository custom domain blank.
+Push to `main` to publish [For Rosemary](https://deeek.org/my-love/). The public page displays only the dedication on the illustrated terrace. GitHub Actions uploads `dist-pages/` from the static `dedication/` entry point. The account domain already serves project paths, so leave the repository custom domain blank.
 
-Run `npm run build:pages` and `npm run preview:pages` to preview the public build at `/my-love/`. The workflow only uploads `dist-pages/`. The Pages build uses the encrypted letters and media under `sealed/`. It skips the local story module, original photos and public directory. A clean checkout can rebuild and publish without the plaintext or password.
+Run `npm run build:pages`, then `node tests/dedication.mjs` to verify the public page or `npm run preview:pages` to see it at `/my-love/`.
+
+## Archived Christmas story
+
+Use `node scripts/build-christmas.mjs` for a separate local copy in `preview/christmas/`. It uses the encrypted files in `sealed/` and is independent of the public deployment.
 
 ### Updating the gift
 
 On the computer with the private originals, edit the local story or ornaments. Run `npm run seal:story` to update the encrypted text. If photos or recordings changed, review the files in `src/keepsakes/` and run `npm run seal:story -- --with-media` instead. That option replaces the online media collection with every supported image, video and audio file in that directory. Keep drafts elsewhere.
 
-Run `npm run build:pages` and test the lock and story before publishing. Commit the updated encrypted files in `sealed/` along with any code changes. Keep the originals, local builds and password out of Git. Run `npm run build` separately to refresh the offline copy.
+Run `node scripts/build-christmas.mjs` and test the archived lock and story after changes. Keep the originals, local builds and password out of Git. Run `npm run build` separately to refresh the offline copy.
 
 ### Password screen
 
-The local sealing script encrypts the letters and each media item with fresh AES-GCM keys wrapped by the RSA-OAEP public key. Pages encrypts the interface the same way and combines the encrypted parts into a single download. The browser uses PBKDF2 and the entered password to unwrap the private key locally. Refreshing the page locks the chapter again.
+The local sealing script encrypts the letters and each media item with fresh AES-GCM keys wrapped by the RSA-OAEP public key. The archive build encrypts the interface the same way and combines the encrypted parts into a single download. The browser uses PBKDF2 and the entered password to unwrap the private key locally. Refreshing the page locks the chapter again.
 
 The short date password is for surprise value. GitHub Pages serves public files, and the repository and past revisions are public. Anyone who knows or guesses the date can read the full gift. Only include material you are comfortable protecting with a short date. Removing an item from a future deployment does not erase older encrypted copies.
 
-To test a built copy in Bash, use a hidden prompt. The test accepts the deployed URL as an optional argument after the script name.
+To test the local archive in Bash, use a hidden prompt.
 
 ```bash
 read -rs -p 'Gift password: ' code

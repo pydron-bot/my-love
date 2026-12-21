@@ -8,7 +8,11 @@ passcode = passcode.trim()
 if (!/^\d{6}$/.test(passcode)) throw Error('Supply six digits on standard input.')
 const server = process.argv[2]
   ? null
-  : await preview({ mode: 'pages', preview: { host: '127.0.0.1', port: 0 } })
+  : await preview({
+      build: { outDir: 'preview/christmas' },
+      mode: 'pages',
+      preview: { host: '127.0.0.1', port: 0 },
+    })
 const url = process.argv[2] || server.resolvedUrls.local[0]
 const browser = await chromium.launch()
 try {
@@ -76,7 +80,10 @@ try {
     await click('#next')
     await click('#next')
     await click('#spark')
-    await story.locator('#content img').first().evaluate((img) => img.decode())
+    await story
+      .locator('#content img')
+      .first()
+      .evaluate((img) => img.decode())
     await story.locator('audio').evaluate(async (audio) => {
       await audio.play()
       audio.pause()
@@ -85,9 +92,9 @@ try {
     assert.ok(await story.locator('.stub').isVisible())
     await click('#next')
     await click('#next')
-    const links = await story.locator('#program a').evaluateAll((list) =>
-      list.map((a) => ({ url: a.href, label: a.ariaLabel })),
-    )
+    const links = await story
+      .locator('#program a')
+      .evaluateAll((list) => list.map((a) => ({ url: a.href, label: a.ariaLabel })))
     assert.equal(new Set(links.map((link) => link.url)).size, 8)
     for (const link of links) {
       assert.match(link.url, /^https:\/\/music\.youtube\.com\/watch\?v=[\w-]{11}$/)

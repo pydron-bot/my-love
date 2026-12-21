@@ -1,0 +1,70 @@
+@import '@fontsource/great-vibes/latin-400.css';
+
+body {
+  margin: 0;
+  background: #140f3a;
+}
+
+main {
+  box-sizing: border-box;
+  min-height: 100svh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: #161038 url('../gate/terrace.webp') center / 100% 100% no-repeat;
+  padding: max(6svh, env(safe-area-inset-top)) 0 max(10svh, env(safe-area-inset-bottom));
+  overflow: hidden;
+}
+main::before,
+main::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 6% 14% 19%;
+  background:
+    radial-gradient(circle at 25% 15%, #ffdebd99 0.8px, transparent 1.8px) 0 0 / 127px 157px,
+    radial-gradient(circle at 65% 35%, #fff2d970 1px, transparent 2.3px) 0 0 / 191px 173px,
+    radial-gradient(circle at 35% 77%, #ffd6b655 1px, transparent 4px) 0 0 / 289px 261px;
+  mask-image: radial-gradient(ellipse, transparent 26%, #000 69%, transparent);
+  animation: shimmer 5s ease-in-out alternate infinite;
+}
+main::after {
+  transform: rotate(180deg);
+  animation-delay: -5s;
+}
+@keyframes shimmer {
+  from {
+    opacity: 0.14;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  main::before,
+  main::after {
+    animation: none;
+    opacity: 0.55;
+  }
+}
+
+h1 {
+  z-index: 1;
+  margin: 0;
+  color: #ffcfca;
+  text-align: center;
+  font:
+    400 min(10.4vw, 18svh, 158px)/1.25 'Great Vibes',
+    cursive;
+  text-shadow: 0 3px 22px #ef97ab44;
+}
+
+@media (orientation: portrait) {
+  main {
+    background-image: url('../gate/terrace-portrait.webp');
+  }
+  h1 {
+    font-size: min(14.4vw, 115px);
+  }
+}
