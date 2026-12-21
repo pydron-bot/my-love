@@ -107,7 +107,7 @@ svg {
 }
 #scenery #table {
   background-image: linear-gradient(90deg, #120b19ae, transparent 72%), url('./art/dance.webp');
-  background-position: 72% 50%;
+  background-position: 72% 15%;
 }
 [data-scene='cover'] #outside,
 [data-scene='room'] #inside,
